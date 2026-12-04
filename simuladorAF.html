@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Autômatos Finitos (AF)</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="simulador-af/simulador-af.css" />
+  </head>
+  <body>
+    <div class="container container-largo">
+      <a href="index.html" class="btn-link" style="margin-bottom: 15px; display: inline-block;">&larr; Voltar</a>
+
+      <!-- O simulador (AFD/AFND) é montado automaticamente dentro desta div. -->
+      <div data-simulador-af></div>
+    </div>
+
+    <!-- A ordem dos scripts importa. -->
+    <script src="simulador-af/js/automato.js"></script>
+    <script src="simulador-af/js/simulacao.js"></script>
+    <script src="simulador-af/js/desenho.js"></script>
+    <script src="simulador-af/js/editor.js"></script>
+    <script src="simulador-af/js/interface.js"></script>
+  </body>
+</html>

@@ -1,0 +1,210 @@
+/*
+ * simulador-af.css — Estilos do Simulador de Autômatos Finitos.
+ * Tudo fica dentro de .af-sim para não interferir no resto da aplicação.
+ * Para adaptar às cores do seu site, basta sobrescrever as variáveis abaixo.
+ */
+.af-sim {
+  --af-fundo: #ffffff;
+  --af-superficie: #f6f7f9;
+  --af-borda: #d9dde3;
+  --af-texto: #1f2933;
+  --af-suave: #5f6b7a;
+  --af-primaria: #2f6fde;
+  --af-primaria-texto: #ffffff;
+  --af-estado: #ffffff;
+  --af-traco: #33404d;
+  --af-ativo: #ffe08a;
+  --af-ativo-borda: #d49a00;
+  --af-ok: #1d8a4e;
+  --af-ok-fundo: #e3f5ea;
+  --af-falha: #c23b3b;
+  --af-falha-fundo: #fbe6e6;
+  --af-selecao: #2f6fde;
+  --af-raio: 10px;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--af-texto);
+  background: var(--af-fundo);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.af-sim *, .af-sim *::before, .af-sim *::after { box-sizing: border-box; }
+
+/* ---------- Topo ---------- */
+.af-sim .af-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.af-sim .af-titulo { margin: 0; font-size: 1.25rem; }
+.af-sim .af-info { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.af-sim .af-tipo {
+  font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--af-ok-fundo); color: var(--af-ok); border: 1px solid currentColor;
+}
+.af-sim .af-tipo.af-tipo-afnd { background: #ede7fb; color: #6741c4; }
+.af-sim .af-alfabeto { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--af-suave); }
+
+/* ---------- Botões e campos ---------- */
+.af-sim button, .af-sim select, .af-sim input, .af-sim textarea {
+  font: inherit; color: inherit;
+}
+.af-sim button, .af-sim select {
+  border: 1px solid var(--af-borda); background: var(--af-fundo);
+  border-radius: 8px; padding: 7px 11px; cursor: pointer; min-height: 38px;
+}
+.af-sim button:hover:not(:disabled) { border-color: var(--af-primaria); }
+.af-sim button:disabled { opacity: .45; cursor: default; }
+.af-sim button:focus-visible, .af-sim input:focus-visible, .af-sim select:focus-visible,
+.af-sim textarea:focus-visible, .af-sim tr:focus-visible {
+  outline: 2px solid var(--af-primaria); outline-offset: 1px;
+}
+.af-sim .af-primario { background: var(--af-primaria); color: var(--af-primaria-texto); border-color: var(--af-primaria); }
+.af-sim .af-perigo { color: var(--af-falha); border-color: var(--af-falha); width: 100%; margin-top: 6px; }
+.af-sim input, .af-sim textarea {
+  border: 1px solid var(--af-borda); border-radius: 8px; padding: 7px 10px; background: var(--af-fundo); min-height: 38px;
+}
+.af-sim textarea { width: 100%; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.af-sim .af-btn-eps { font-weight: 700; min-width: 38px; }
+
+/* ---------- Barra de ferramentas ---------- */
+.af-sim .af-barra { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.af-sim .af-grupo { display: flex; flex-wrap: wrap; gap: 6px; }
+.af-sim .af-modos button.af-modo-ativo {
+  background: var(--af-primaria); color: var(--af-primaria-texto); border-color: var(--af-primaria);
+}
+.af-sim .af-novo-simbolo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 8px 10px; background: var(--af-superficie); border: 1px solid var(--af-borda); border-radius: var(--af-raio);
+}
+.af-sim .af-novo-simbolo[hidden] { display: none; }
+.af-sim .af-novo-simbolo label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.af-sim .af-novo-simbolo input { width: 90px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+/* ---------- Mensagens ---------- */
+/* Fica sobre o diagrama, para não empurrar o desenho para baixo. */
+.af-sim .af-mensagem {
+  display: none; position: absolute; top: 8px; left: 8px; right: 8px; z-index: 2; pointer-events: none;
+  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--af-borda); background: var(--af-superficie);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08); font-size: .9rem;
+}
+.af-sim .af-mensagem.af-visivel { display: block; }
+.af-sim .af-mensagem.af-erro { background: var(--af-falha-fundo); border-color: var(--af-falha); color: var(--af-falha); }
+
+/* ---------- Corpo: diagrama + painel lateral ---------- */
+.af-sim .af-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; align-items: start; }
+.af-sim .af-quadro {
+  position: relative;
+  border: 1px solid var(--af-borda); border-radius: var(--af-raio); overflow: hidden;
+  background-color: var(--af-fundo);
+  background-image: radial-gradient(var(--af-borda) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.af-sim .af-svg { display: block; width: 100%; height: auto; aspect-ratio: 900 / 520; touch-action: none; user-select: none; -webkit-user-select: none; }
+.af-sim .af-svg[data-modo="estado"] { cursor: copy; }
+.af-sim .af-svg[data-modo="transicao"] { cursor: crosshair; }
+.af-sim .af-svg[data-modo="excluir"] { cursor: not-allowed; }
+.af-sim .af-lateral { display: flex; flex-direction: column; gap: 12px; }
+
+.af-sim .af-cartao {
+  border: 1px solid var(--af-borda); border-radius: var(--af-raio); padding: 12px; background: var(--af-fundo);
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.af-sim .af-cartao h3 { margin: 0; font-size: 1rem; }
+.af-sim .af-ajuda { color: var(--af-suave); font-size: .88rem; margin: 0; }
+.af-sim .af-lista-ajuda { padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.af-sim .af-campo { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .9rem; }
+.af-sim .af-campo input { font-weight: 400; width: 100%; }
+.af-sim .af-com-botao { display: flex; gap: 6px; }
+.af-sim .af-com-botao input { flex: 1; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.af-sim .af-check { display: flex; align-items: center; gap: 8px; }
+.af-sim .af-check input { width: 18px; height: 18px; min-height: 0; }
+.af-sim .af-aresta { margin: 0; font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.af-sim .af-dados { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: .9rem; }
+.af-sim .af-dados dt { font-weight: 700; color: var(--af-suave); }
+.af-sim .af-dados dd { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.af-sim .af-subtitulo { margin: 4px 0 0; font-weight: 700; font-size: .88rem; }
+.af-sim .af-lista { margin: 0; padding-left: 18px; font-size: .86rem; }
+.af-sim .af-avisos { color: #8a5a00; }
+
+/* ---------- Elementos do diagrama ---------- */
+.af-sim .af-circulo { fill: var(--af-estado); stroke: var(--af-traco); stroke-width: 2; }
+.af-sim .af-circulo-final { fill: none; stroke: var(--af-traco); stroke-width: 1.6; }
+.af-sim .af-nome {
+  font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central;
+  fill: var(--af-texto); pointer-events: none;
+}
+.af-sim .af-estado { cursor: pointer; }
+.af-sim .af-svg[data-modo="mover"] .af-estado { cursor: grab; }
+.af-sim .af-seta-inicial { stroke: var(--af-traco); stroke-width: 2; }
+.af-sim .af-estado.af-selecionado .af-circulo { stroke: var(--af-selecao); stroke-width: 3.5; }
+.af-sim .af-estado.af-pendente .af-circulo { stroke: var(--af-selecao); stroke-width: 3.5; stroke-dasharray: 5 4; }
+.af-sim .af-estado.af-ativo .af-circulo { fill: var(--af-ativo); stroke: var(--af-ativo-borda); stroke-width: 3; }
+.af-sim .af-estado.af-aceito .af-circulo { fill: var(--af-ok-fundo); stroke: var(--af-ok); }
+.af-sim .af-estado.af-rejeitado .af-circulo { fill: var(--af-falha-fundo); stroke: var(--af-falha); }
+
+.af-sim .af-linha { fill: none; stroke: var(--af-traco); stroke-width: 1.8; }
+.af-sim .af-alvo-clique { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; }
+.af-sim .af-rotulo {
+  font-size: 15px; font-family: ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; dominant-baseline: central;
+  fill: var(--af-texto); paint-order: stroke; stroke: var(--af-fundo); stroke-width: 5px; stroke-linejoin: round; cursor: pointer;
+}
+.af-sim .af-transicao.af-selecionado .af-linha { stroke: var(--af-selecao); stroke-width: 3; }
+.af-sim .af-transicao.af-selecionado .af-rotulo { fill: var(--af-selecao); font-weight: 700; }
+.af-sim .af-transicao.af-usada .af-linha { stroke: var(--af-ativo-borda); stroke-width: 3; }
+.af-sim .af-transicao.af-usada .af-rotulo { fill: #8a5a00; font-weight: 700; }
+.af-sim .af-ponta-normal { fill: var(--af-traco); }
+.af-sim .af-ponta-usada { fill: var(--af-ativo-borda); }
+.af-sim .af-ponta-temp { fill: var(--af-selecao); }
+.af-sim .af-temp { stroke: var(--af-selecao); stroke-width: 2; stroke-dasharray: 6 5; pointer-events: none; }
+.af-sim .af-vazio { fill: var(--af-suave); font-size: 18px; text-anchor: middle; }
+
+.af-sim .af-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; z-index: 2; }
+.af-sim .af-zoom button { min-width: 38px; padding: 6px; font-weight: 700; background: var(--af-fundo); box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
+
+/* ---------- Simulação ---------- */
+.af-sim .af-area-simulacao { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.af-sim .af-linha-entrada { display: flex; flex-wrap: wrap; gap: 6px; }
+.af-sim .af-linha-entrada input { flex: 1 1 160px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.af-sim .af-linha-botoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.af-sim .af-fita { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+.af-sim .af-celula {
+  min-width: 34px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--af-borda); border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem;
+  background: var(--af-fundo);
+}
+.af-sim .af-celula.af-lida { background: var(--af-superficie); color: var(--af-suave); }
+.af-sim .af-celula.af-atual { border: 2px solid var(--af-ativo-borda); background: var(--af-ativo); font-weight: 700; }
+.af-sim .af-celula.af-erro { border: 2px solid var(--af-falha); background: var(--af-falha-fundo); color: var(--af-falha); }
+
+.af-sim .af-controles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.af-sim .af-status { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.af-sim .af-caminho { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86rem; color: var(--af-suave); overflow-wrap: anywhere; }
+.af-sim .af-resultado {
+  margin-top: 4px; padding: 8px 10px; border-radius: 8px; font-weight: 700; display: flex; flex-direction: column; gap: 2px;
+}
+.af-sim .af-resultado span { font-weight: 400; font-size: .88rem; }
+.af-sim .af-ok { background: var(--af-ok-fundo); color: var(--af-ok); }
+.af-sim .af-falha { background: var(--af-falha-fundo); color: var(--af-falha); }
+
+.af-sim .af-resumo { margin: 4px 0 0; font-weight: 600; }
+.af-sim .af-tabela { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.af-sim .af-tabela th, .af-sim .af-tabela td { text-align: left; padding: 6px; border-bottom: 1px solid var(--af-borda); vertical-align: top; }
+.af-sim .af-tabela tbody tr { cursor: pointer; }
+.af-sim .af-tabela tbody tr:hover { background: var(--af-superficie); }
+.af-sim .af-mono { font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.af-sim .af-selo { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.af-sim .af-detalhe { color: var(--af-suave); }
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 860px) {
+  .af-sim .af-corpo, .af-sim .af-area-simulacao { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .af-sim .af-svg { aspect-ratio: 1 / 1; }
+  .af-sim .af-modos { width: 100%; }
+  .af-sim .af-modos button { flex: 1 1 40%; padding: 7px 4px; white-space: nowrap; }
+  .af-sim .af-tabela .af-detalhe { display: none; }
+  .af-sim .af-tabela th:nth-child(4) { display: none; }
+}
