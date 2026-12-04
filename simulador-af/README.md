@@ -1,6 +1,6 @@
 # Simulador de Autômatos Finitos (AFD / AFND)
 
-Trabalho de LFCT. É um simulador baseado em diagrama de estados, feito em HTML, CSS e JavaScript puro, sem bibliotecas.
+Trabalho de LFTC. É um simulador baseado em diagrama de estados, feito em HTML, CSS e JavaScript puro, sem bibliotecas.
 
 ## Funcionalidades
 
